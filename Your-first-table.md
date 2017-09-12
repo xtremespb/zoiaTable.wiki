@@ -21,7 +21,6 @@ Now, you need some Javascript code for the table to display data from server:
 ```javascript
 $('#example').zoiaTable({
     url: '/your/data/source', // Data source
-    limit: 5, // Items per page
     fields: { // Fields to process
         name: {
             sortable: false, // Is the field sortable?
