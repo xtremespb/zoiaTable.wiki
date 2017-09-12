@@ -9,6 +9,7 @@ zoiaTable is highly configurable and has many configuration options which may be
 | sort          | Sorting options (see below)         |          |
 | loadOnStart   | Load data when plugin is called     | true     |
 | onLoad        | Function called when data is loaded | {}       |
+| fields        | Data processing (see below)         | {}       |
 
 ## HTML templates
 
@@ -99,5 +100,21 @@ When needed, you may set the default field for sorting. The corresponding arrow 
 sort: {
    field: 'username', // Sorting field
    direction: 'asc' // asc or desc
+}
+```
+
+## Data Processing
+
+You need to describe the fields which will be processed in `fields` hash.
+
+```javascript
+fields: {
+    fieldname: { // Field name to process
+        sortable: true, // Is this a sortable field?
+        process: (id, item, value) => { // Function to process value
+            return value;
+        }
+    },
+    ...
 }
 ```
